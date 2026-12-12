@@ -20,5 +20,12 @@
       "migrations_dir": "node_modules/@confinancas/core-money/migrations"
     }
   ],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Um Cron Trigger só, como despachante do núcleo: sincronização diária, retomada da importação, insight, notificações.
+  "triggers": { "crons": ["*/5 * * * *"] },
+  // Fila da importação do histórico; o instalador cria a fila com este nome.
+  "queues": {
+    "producers": [{ "binding": "SYNC_QUEUE", "queue": "matrimoney-sync" }],
+    "consumers": [{ "queue": "matrimoney-sync", "max_batch_size": 1, "max_retries": 3, "max_concurrency": 1 }]
+  }
 }
